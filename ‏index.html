@@ -1,0 +1,413 @@
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>من بيت لبيت | بيع واستفيد</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-beige: #F8F5F0;
+      --card-white: #FFFFFF;
+      --olive-main: #4A5D4E;
+      --olive-dark: #364539;
+      --olive-light: #E8EDE9;
+      --sand-accent: #D9CBB8;
+      --text-dark: #2C302E;
+      --text-muted: #6C726E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-beige);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--card-white);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--sand-accent);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--olive-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sell-nav {
+      background-color: var(--olive-main);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 20px 32px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--olive-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding: 0 16px;
+    }
+
+    .filter-btn {
+      background-color: var(--card-white);
+      border: 1.5px solid var(--sand-accent);
+      color: var(--text-dark);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active {
+      background-color: var(--olive-main);
+      color: white;
+      border-color: var(--olive-main);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--card-white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #EAE4DC;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      height: 210px;
+      background-color: var(--olive-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--olive-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: var(--card-white);
+      color: var(--olive-dark);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #F2EDE6;
+      padding-top: 12px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--olive-main);
+    }
+
+    .btn-buy {
+      background-color: var(--olive-light);
+      color: var(--olive-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .sell-section {
+      background-color: var(--card-white);
+      border-radius: 20px;
+      padding: 32px 24px;
+      max-width: 600px;
+      margin: 40px auto 0;
+      border: 1.5px solid var(--sand-accent);
+    }
+
+    .sell-section h2 {
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .sell-section p {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--sand-accent);
+      border-radius: 12px;
+      background-color: var(--bg-beige);
+      font-size: 1rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--olive-main);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌿 من بيت لبيت</div>
+    <a href="#sell-form" class="btn-sell-nav">+ اعرض غرضك للبيع</a>
+  </header>
+
+  <section class="hero">
+    <h1>أغراض نظيفة تلاقي بيت جديد</h1>
+    <p>منصة مرتبة لبيع وشراء الملابس والأحذية والمقتنيات بحالة ممتازة وبكل بساطة.</p>
+  </section>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+    <button class="filter-btn" onclick="filterItems('clothes', this)">ملابس</button>
+    <button class="filter-btn" onclick="filterItems('shoes', this)">أحذية</button>
+    <button class="filter-btn" onclick="filterItems('other', this)">أغراض متنوعة</button>
+  </div>
+
+  <div class="container">
+    <div class="grid" id="products-grid">
+      
+      <div class="card" data-category="clothes">
+        <div class="card-img">
+          <span class="badge">مستعمل نظيف جداً</span>
+          صورة القطعة هنا
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">جاكيت شتوي أنيق</h3>
+            <p class="card-meta">المقاس: M • اللون: بيج • عمّان</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">15 د.أ</span>
+            <a href="https://wa.me، مهتم بـ جاكيت شتوي أنيق في موقع من بيت لبيت" target="_blank" class="btn-buy">اطلب القطعة</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="shoes">
+        <div class="card-img">
+          <span class="badge">جديد بالتكت</span>
+          صورة الحذاء هنا
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">حذاء رياضي مريح</h3>
+            <p class="card-meta">المقاس: 38 • اللون: أبيض • عمّان</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">18 د.أ</span>
+            <a href="https://wa.me، مهتم بـ حذاء رياضي مريح في موقع من بيت لبيت" target="_blank" class="btn-buy">اطلب القطعة</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-category="other">
+        <div class="card-img">
+          <span class="badge">بحالة ممتازة</span>
+          صورة الغرض هنا
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">حقيبة يد جلد كلاسيك</h3>
+            <p class="card-meta">حجم وسط • اللون: زيتوني • عمّان</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">12 د.أ</span>
+            <a href="https://wa.me، مهتم بـ حقيبة يد جلد كلاسيك في موقع من بيت لبيت" target="_blank" class="btn-buy">اطلب القطعة</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sell-section" id="sell-form">
+      <h2>عندك غرض حاب تبيعه؟</h2>
+      <p>عبّي التفاصيل البسيطة ورح نراجعها وننزلها بالموقع فوراً</p>
+      
+      <div class="form-group">
+        <label>اسم القطعة</label>
+        <input type="text" id="itemName" placeholder="مثال: فستان سهرة، حذاء رياضي...">
+      </div>
+
+      <div class="form-group">
+        <label>القسم</label>
+        <select id="itemCategory">
+          <option value="ملابس">ملابس</option>
+          <option value="أحذية">أحذية</option>
+          <option value="أغراض متنوعة">أغراض متنوعة</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>السعر المطلوب (بالدينار)</label>
+        <input type="number" id="itemPrice" placeholder="مثال: 10">
+      </div>
+
+      <div class="form-group">
+        <label>الحالة والمقاس</label>
+        <input type="text" id="itemDetails" placeholder="مثال: مقاس L، لبسة واحدة فقط">
+      </div>
+
+      <button class="btn-submit" onclick="sendToWhatsApp()">أرسل الطلب للنشر عبر واتساب</button>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة ©️ موقع من بيت لبيت 🌿
+  </footer>
+
+  <script>
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function sendToWhatsApp() {
+      const name = document.getElementById('itemName').value;
+      const cat = document.getElementById('itemCategory').value;
+      const price = document.getElementById('itemPrice').value;
+      const details = document.getElementById('itemDetails').value;
+
+      if (!name || !price) {
+        alert("يا ريت تكتب اسم القطعة والسعر أولاً");
+        return;
+      }
+
+      const phone = "962700000000"; 
+      const message = `مرحبا، حاب أعرض غرض للبيع في موقع (من بيت لبيت):%0A- القطعة: ${name}%0A- القسم: ${cat}%0A- السعر: ${price} دينار%0A- التفاصيل: ${details}%0A(رح أرفق الصور هنا)`;
+      
+      window.open(`https://wa.me{phone}?text=${message}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
